@@ -46,10 +46,6 @@ jobs:
           MYSQL_PASSWORD: mypass
         ports:
           - 3306:3306
-      redis:
-        image: redis
-        ports:
-          - 6379:6379
 
     steps:
       - name: Checkout code
@@ -74,23 +70,6 @@ jobs:
           gem install bundler
           gem install mecab natto
           bundle install --jobs 4 --retry 3 --path vendor/bundle
-
-      - name: Setup test data
-        shell: bash
-        run: |
-          cp auth/service.key.dummy auth/service.key
-          rm config/database.yml
-          cp config/database.yml.ci config/database.yml
-        env:
-          RAILS_ENV: test
-
-      - name: Database create and migrate
-        shell: bash
-        run: |
-          bundle exec rails db:create RAILS_ENV=test
-          bundle exec rails db:migrate RAILS_ENV=test
-        env:
-          RAILS_ENV: test
 
       - name: Run rubocop
         shell: bash
