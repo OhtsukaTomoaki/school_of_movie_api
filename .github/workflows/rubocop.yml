@@ -81,6 +81,8 @@ jobs:
           BRANCH_NAME="rubocop-fixes"
           git branch $BRANCH_NAME
           git push origin $BRANCH_NAME
+        env:
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v4
@@ -92,3 +94,5 @@ jobs:
           base: "develop"
           delete-branch: true
           draft: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
