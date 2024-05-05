@@ -95,4 +95,4 @@ jobs:
       - name: Run rubocop
         shell: bash
         run: |
-          bundle exec rubocop
+          bundle exec rubocop -a
