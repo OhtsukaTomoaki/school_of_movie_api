@@ -74,7 +74,7 @@ jobs:
       - name: Run rubocop
         shell: bash
         run: |
-          bundle exec rubocop -a
+          bundle exec rubocop -A
 
       - uses: peter-evans/create-pull-request@v4
         with:
