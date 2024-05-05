@@ -82,6 +82,6 @@ jobs:
           commit-message: "Apply RuboCop suggestions"
           title: "RuboCop Auto-Fix"
           body: "This is an auto-generated PR with RuboCop style fixes."
-          branch: "rubocop-fixes-${{ github.event.pusher.name }}-${{ github.run_number }}"
+          branch: "rubocop-fixes"
           delete-branch: true
           draft: false
