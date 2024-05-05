@@ -83,5 +83,6 @@ jobs:
           title: "RuboCop Auto-Fix"
           body: "This is an auto-generated PR with RuboCop style fixes."
           branch: "rubocop-fixes"
+          base: "develop"
           delete-branch: true
           draft: false
