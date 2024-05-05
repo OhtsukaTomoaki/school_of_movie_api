@@ -72,12 +72,15 @@ jobs:
           bundle install --jobs 4 --retry 3 --path vendor/bundle
 
       - name: Run rubocop
-        shell: bash
         run: |
           bundle exec rubocop -A
 
-      - uses: peter-evans/create-pull-request@v4
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v4
         with:
-          commit-message: Update .rubocop.yml
+          commit-message: "Apply RuboCop suggestions"
+          title: "RuboCop Auto-Fix"
+          body: "This is an auto-generated PR with RuboCop style fixes."
+          branch: "rubocop-fixes-${{ github.event.pusher.name }}-${{ github.run_number }}"
           delete-branch: true
-          title: Update .rubocop.yml
+          draft: false
