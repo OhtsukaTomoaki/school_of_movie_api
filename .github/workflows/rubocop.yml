@@ -76,6 +76,12 @@ jobs:
           bundle exec rubocop -A
         continue-on-error: true
 
+      - name: Create new branch
+        run: |
+          BRANCH_NAME="rubocop-fixes"
+          git branch $BRANCH_NAME
+          git push origin $BRANCH_NAME
+
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v4
         with:
