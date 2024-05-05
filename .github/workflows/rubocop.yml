@@ -75,3 +75,9 @@ jobs:
         shell: bash
         run: |
           bundle exec rubocop -a
+
+      - uses: peter-evans/create-pull-request@v4
+        with:
+          commit-message: Update .rubocop.yml
+          delete-branch: true
+          title: Update .rubocop.yml
